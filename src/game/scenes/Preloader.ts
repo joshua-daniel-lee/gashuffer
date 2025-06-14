@@ -32,15 +32,35 @@ export class Preloader extends Scene
         //  Load the assets for Gas Huffer game
         this.load.setPath('assets');
 
+        // Preload Google Fonts for proper Phaser text rendering
+        this.load.script('webfont', 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js');
+
         // Assets will be loaded here as they are added to the game
     }
 
     create ()
     {
-        //  When all the assets have loaded, it's often worth creating global objects here that the rest of the game can use.
-        //  For example, you can define global animations here, so we can use them in other scenes.
+        // Load the Google Fonts before starting the main menu
+        (window as any).WebFont?.load({
+            google: {
+                families: ['Press Start 2P', 'VT323']
+            },
+            active: () => {
+                // Fonts are loaded, now start the main menu
+                this.scene.start('MainMenu');
+            },
+            inactive: () => {
+                // Fallback if fonts fail to load
+                console.warn('Google Fonts failed to load, using fallback fonts');
+                this.scene.start('MainMenu');
+            }
+        });
 
-        //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
-        this.scene.start('MainMenu');
+        // Fallback timeout in case WebFont doesn't load
+        this.time.delayedCall(3000, () => {
+            if (!this.scene.isActive('MainMenu')) {
+                this.scene.start('MainMenu');
+            }
+        });
     }
 }

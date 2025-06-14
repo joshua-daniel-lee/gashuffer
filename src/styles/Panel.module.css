@@ -1,0 +1,38 @@
+.panel {
+  background-color: var(--color-panel);
+  padding: var(--space-lg);
+  
+  /* Chunky Pixel Border - using solid border for now until we create border assets */
+  border: 4px solid var(--color-black);
+  
+  /* Hard shadow for depth */
+  box-shadow: 8px 8px 0px 0px var(--color-black);
+  
+  /* Add some margin for spacing */
+  margin: var(--space-md);
+}
+
+.panel.fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Panel variants */
+.panelPrimary {
+  composes: panel;
+  border-color: var(--color-accent-electric);
+}
+
+.panelDanger {
+  composes: panel;
+  border-color: var(--color-accent-blood);
+}
+
+.panelSuccess {
+  composes: panel;
+  border-color: var(--color-accent-toxic);
+}
+
+.panelGold {
+  composes: panel;
+  border-color: var(--color-accent-gold);
+}

@@ -1,0 +1,90 @@
+.hudContainer {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  /* Prevents clicks from going through to the game canvas */
+  pointer-events: none; 
+  z-index: 1000;
+}
+
+.healthDisplay {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.heartIcon {
+  width: 32px;
+  height: 32px;
+  /* Ensures pixel art is not blurred by browser scaling */
+  image-rendering: pixelated; 
+  image-rendering: crisp-edges;
+}
+
+.heartFull {
+  composes: heartIcon;
+  /* Will use actual heart sprite when available */
+  background-color: var(--color-accent-blood);
+  border: 2px solid var(--color-black);
+}
+
+.heartEmpty {
+  composes: heartIcon;
+  background-color: var(--color-disabled);
+  border: 2px solid var(--color-black);
+  opacity: 0.5;
+}
+
+.itemCounter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1rem;
+  color: var(--color-text);
+  text-shadow: 2px 2px 0px var(--color-black);
+  pointer-events: none;
+}
+
+.itemIcon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background-color: var(--color-accent-gold);
+  border: 2px solid var(--color-black);
+}
+
+.hudPanel {
+  background-color: rgba(75, 61, 92, 0.9); /* Semi-transparent panel color */
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-black);
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
+}
+
+.objectiveDisplay {
+  composes: hudPanel;
+  max-width: 300px;
+}
+
+.objectiveText {
+  font-family: 'VT323', monospace;
+  font-size: 1rem;
+  color: var(--color-text);
+  margin: 0;
+  text-shadow: 1px 1px 0px var(--color-black);
+}
+
+.miniMap {
+  composes: hudPanel;
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: rgba(36, 31, 43, 0.9);
+}
